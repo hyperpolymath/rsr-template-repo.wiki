@@ -19,7 +19,7 @@ just                # lists all phases (build, test, validate, audit, ...)
 just validate       # structure + metadata checks
 ```
 
-`just repo-init` prompts for the project name, owner, author, licence contact and the other values listed in `machine-readable/ai/PLACEHOLDERS.adoc`, substitutes them across the tree, validates the result, and — if available — runs the `k9-svc` checks.
+`just repo-init` prompts for the project name, owner, author, licence contact and the other values listed in `.machine_readable/ai/PLACEHOLDERS.adoc`, substitutes them across the tree, validates the result, and — if available — runs the `k9-svc` checks.
 
 ## ⚠️ The one trap worth knowing
 
@@ -31,12 +31,13 @@ If you need a non-interactive bootstrap, **pipe answers to stdin instead**.
 
 ## What you get
 
-- **Machine-readable metadata** — `machine-readable/descriptiles/` holds `STATE`, `META`, `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`, so tools and agents can read the project's state and boundaries.
+- **Machine-readable metadata** — `.machine_readable/descriptiles/` holds `STATE`, `META`, `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`, so tools and agents can read the project's state and boundaries.
 - **AI gatekeeper protocol** — `0-AI-MANIFEST.a2ml` is the universal entry point telling an AI agent how to work in the repo *before* it touches anything.
 - **Typed ABI/FFI seam** — `src/interface/Abi/` (Idris2 type and layout proofs) over `src/interface/ffi/` (Zig implementation), with generated C headers.
 - **CI/CD** — GitHub Actions for quality, security (CodeQL, Scorecard, secret scanning), multi-forge mirroring, and RSR anti-pattern enforcement.
 - **Supply-chain and reproducibility** — container layering (stapeln), Guix shells, SBOM, and signing hooks.
 - **Governance** — `docs/GOVERNANCE.adoc`, `docs/MAINTAINERS.adoc`, `.github/` community health files, and a release `AUDIT.adoc` gate.
+- **Site-operations template** — `www/` is the canonical home of `.well-known/` and the publishable tree (`www/public/`); a publication-boundary check proves nothing outside `www/public/` + `www/.well-known/` is servable, and consent-aware profiles are declare-only by default (added 2026-09-17, issue #53 stages 1–4).
 
 ## Repository map
 
@@ -49,11 +50,12 @@ The short version:
 | `README.adoc`, `CLAUDE.md` | Start here — humans and AI agents respectively |
 | `src/`, `tests/` | The code and its tests |
 | `docs/` | Human documentation, including the full map above |
-| `machine-readable/` | Manifests, contractiles and policies that tools read |
+| `.machine_readable/` | Manifests, contractiles and policies that tools read |
+| `www/` | Site-operations template: canonical `.well-known/`, publishable `public/` tree, DNS + TLS profiles |
 | `build/`, `Justfile` | Every task runs through `just`; phases live in `build/just/` |
 | `ci/`, `.github/` | CI configuration; GitHub reads `.github/` and no other path |
 
-Note the directory is `machine-readable/` with a hyphen here, whereas several other estate repos use `.machine_readable/`. Both are in use; do not assume one from the other.
+Note the directory was renamed `machine-readable/` → `.machine_readable/` on 2026-09-17 (PR #107, "one canonical spelling"). Some other estate repos may still carry the old hyphenated spelling until the sweep reaches them; in this repo, `.machine_readable/` is canonical.
 
 ## Where to go next
 
@@ -62,7 +64,7 @@ Note the directory is `machine-readable/` with a hyphen here, whereas several ot
 - `docs/AFFIRMATION.adoc` — the dated, signed honesty snapshot of the repo's true state
 - `docs/AUDIT.adoc` — the release audit gate
 - `docs/AI_INSTALLATION_GUIDE.adoc` — for agents instantiating this template
-- `machine-readable/ai/PLACEHOLDERS.adoc` — the full placeholder reference
+- `.machine_readable/ai/PLACEHOLDERS.adoc` — the full placeholder reference
 
 ## Where it sits in the stack
 
